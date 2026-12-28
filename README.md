@@ -42,6 +42,7 @@
 
    ```bash
    docker compose -f compose.yaml --env-file .env run --rm test
+   docker compose -f compose.yaml --env-file .env down -v   # 做完清掉測試容器
    ```
 
 端到端測試用假 PTT、獨立 volume，不碰開發資料（開發與 e2e 共用容器名稱，不能同時運作，#41）：
@@ -139,6 +140,7 @@
 | v0.8.1 | 2026-11-04 | backlog 修正：停機後依時間補抓與停擺警告（#180）；Kafka 升 4.1.2（D-034）；推文年份推斷、未來時間推文重爬（D-033）；密碼範例值擋啟動、PG 只綁本機（#119、D-035）；bot 斷線重試、推送照允許清單、訂閱切換先回應；scheduler 查詢逾時；模型匯入 `--sha256` 與錯誤提示；回放不推 Telegram；gitleaks 放行收緊、CI 工具驗 checksum；joserfc 漏洞升級（#274）；CI 改用 agent-engineering v3 的 `ae ci`、移除 v1 流程副本（D-036）；Kafka 對外 port 只綁 127.0.0.1（D-039）；清掉回放殘留的 consumer group 與內部 topic（D-038） |
 | v0.8.2 | 2026-11-04 | 穩定性小版（D-042）：producer fatal 後結束交給 restart（#281）；Connect 內部 topic 2 份副本、`/health` 與 connector 存在的健康檢查、watchdog 發現 connector 不見會告警（#282、D-041）；推論 2 CPU、2g、`INFERENCE_THREADS=2`（#289）；init 遇 task FAILED 先重啟（#262）；補抓終點改用檔名時間，標頭未來時間不會讓補抓停掉（#268）；模型匯入 `--sha256` 必填、錯誤訊息中文一行（#263、#270）；CI 先 checkout 工具再跑 PR 程式（#277） |
 | v0.9.0 | 2026-11-10 | PTT BBS 即時資料來源 spike（#57）：站規與板規調查、熱門篇數統計、兩次 PyPtt 延遲實驗；補實驗（D-048、D-049）1 條連線輪讀 4 篇 p50 約 53 秒（網頁版約 5.3 分鐘）、同帳號 3 條同時連線證實；報告最終建議導入混合方案（前 12 篇走 BBS、其餘網頁版，導入前確認站規；D-047、D-052）；實驗工具修 ledger 誤刪與門檻選取規則；`PTT_BBS_*` 實驗後改回選填（D-050）；gitleaks 放行測試哨兵值與假雜湊鍵 |
+| v0.9.1 | 2026-12-29 | 相依漏洞修補（D-053）：`orjson` 上游未修，改用 Trail of Bits 的修補版 `meteorjson` 並排除 `orjson`；`filelock` 升到 4.7.0；新增每日相依漏洞掃描；gitleaks 排除派工單封存（D-018）。`meteorjson` 只維護到 2027-05-31，到期前複查見 #351 |
 
 ## 下一步：v1.0.0
 

@@ -68,6 +68,7 @@
 | 任務 | 負責 | 狀態 | 嘗試 | 驗收證據 |
 |---|---|---|---|---|
 | gitleaks-archive-path | architect | done | 0 | PR #348 |
+| orjson-meteorjson-swap | backend | done | 0 | PR #350 |
 
 ## 卡住／待甲方決定
 
