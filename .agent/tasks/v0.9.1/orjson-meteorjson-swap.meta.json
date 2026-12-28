@@ -1,0 +1,107 @@
+{
+  "task_id": "orjson-meteorjson-swap",
+  "kind": "fix",
+  "owner": "backend",
+  "lane": "full",
+  "title": "修掉每日 Dependency audit 的漏洞：`orjson` 改由修補版 `meteorjson` 取代並從相依排除，`filelock` 升到 4.3.0 以上",
+  "issue": 349,
+  "branch": "fix/orjson-meteorjson-swap",
+  "worktree": ".worktrees/orjson-meteorjson-swap",
+  "pr": 350,
+  "qa": {
+    "result": "pass",
+    "sha": "89f4ef1b5d7b5f04d85eeccf891d5bc9a9de802f",
+    "by": "qa"
+  },
+  "review": {
+    "result": "approve",
+    "sha": "89f4ef1b5d7b5f04d85eeccf891d5bc9a9de802f",
+    "by": "architect"
+  },
+  "merged": true,
+  "decided_before": [
+    "D-001",
+    "D-002",
+    "D-003",
+    "D-004",
+    "D-005",
+    "D-006",
+    "D-007",
+    "D-008",
+    "D-009",
+    "D-010",
+    "D-011",
+    "D-012",
+    "D-013",
+    "D-014",
+    "D-015",
+    "D-016",
+    "D-017",
+    "D-018",
+    "D-019",
+    "D-020",
+    "D-021",
+    "D-022",
+    "D-023",
+    "D-024",
+    "D-025",
+    "D-026",
+    "D-027",
+    "D-028",
+    "D-031",
+    "D-032",
+    "D-033",
+    "D-034",
+    "D-035",
+    "D-036",
+    "D-037",
+    "D-038",
+    "D-039",
+    "D-040",
+    "D-041",
+    "D-042",
+    "D-043",
+    "D-044",
+    "D-045",
+    "D-046",
+    "D-047",
+    "D-048",
+    "D-049",
+    "D-050",
+    "D-051",
+    "D-052",
+    "D-053"
+  ],
+  "events": [
+    {
+      "at": "2026-12-28T17:26:29+00:00",
+      "what": "new",
+      "result": ""
+    },
+    {
+      "at": "2026-12-28T17:32:13+00:00",
+      "what": "lock",
+      "result": ""
+    },
+    {
+      "at": "2026-12-28T17:47:54+00:00",
+      "what": "qa",
+      "result": "pass"
+    },
+    {
+      "at": "2026-12-28T17:49:54+00:00",
+      "what": "review",
+      "result": "approve"
+    },
+    {
+      "at": "2026-12-28T17:50:07+00:00",
+      "what": "merge",
+      "result": ""
+    }
+  ],
+  "acceptance_lock": {
+    "patch": "826bdf4e425262eeecc8ae1cf736b69f0b9afa8b",
+    "sha": "6f1ff555fe6da895abfd7394d4868a98314b3ada"
+  },
+  "node_at": 1798479133.549404
+}

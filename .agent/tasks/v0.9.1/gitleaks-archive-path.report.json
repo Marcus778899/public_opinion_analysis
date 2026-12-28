@@ -1,0 +1,17 @@
+{
+  "task_id": "gitleaks-archive-path",
+  "status": "done",
+  "files_changed": [
+    ".gitleaks.toml"
+  ],
+  "verification": {
+    "command": "gitleaks git --redact --no-banner .（在 .worktrees/gitleaks-archive-path）；反例：$TMPDIR/glneg 用 gitleaks dir；make check",
+    "exit_code": 0,
+    "tail": "修改前：560 commits scanned, leaks found: 8（全在 ed18b69、.agent/tasks/v0.9.0/）：\n1 gitleaks-hash-key-fixture.md:8 generic-api-key 0123abc456789def\n2 gitleaks-security-report-fixture.md:8 generic-api-key 0123abc456789def\n3 gitleaks-test-sentinel.qa.md:5 generic-api-key S3ntinel-pw-9f2c\n4-6 gitleaks-hash-key-fixture.report.json:8 generic-api-key 0123abc456789def／0123a9f3c2b7d1e4／9f3c2a7b1d4e8f60（報告引用的反例值）\n7 gitleaks-test-sentinel.md:8 generic-api-key S3ntinel-pw-9f2c\n8 gitleaks-security-report-fixture.report.json:10 aws-access-token AKIAZ7QH4XK2NB3RWP6M（報告引用的反例值 docs/security/v1.4.0.md 情境）\n修改後：560 commits scanned ... INF no leaks found, exit=0\n反例（同設定，gitleaks dir）：放行 .agent/tasks/v0.9.0/a.md、b.md、.agent/tasks/v1.0.0.md；仍抓到 4 筆：\n.agent/tasks/live-task.md aws-access-token / .agent/x.md generic-api-key / .agent/tasks/live-task2.md generic-api-key / src/x.py aws-access-token\nmake check：2246 passed, exit=0\ncommit f925502"
+  },
+  "open_questions": [
+    "allowlist 範圍：^\\.agent/tasks/[^/]+/（所有封存子目錄，含 backlog-cleanup-2026-10/）與 ^\\.agent/tasks/v[0-9][^/]*\\.md$（版本布告欄）；進行中的 .agent/tasks/<id>.md 刻意不排除，正在用的單要照常掃。注意：若之後在 .agent/tasks/ 下放非封存的子目錄也會被排除",
+    "反例沒用暫存 git repo（hook 擋 git add），改用 gitleaks dir 對同一份設定驗證，路徑比對規則相同",
+    "發版前 security 需逐條追認這條 allowlist"
+  ]
+}

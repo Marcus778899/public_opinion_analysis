@@ -1,0 +1,18 @@
+{
+  "task_id": "gitleaks-archive-path",
+  "kind": "chore",
+  "owner": "architect",
+  "lane": "scan",
+  "title": "gitleaks 不掃 `.agent/tasks/` 封存（D-018 延伸），讓 develop CI 的 Security job 轉綠",
+  "issue": 347,
+  "branch": "chore/gitleaks-archive-path",
+  "worktree": ".worktrees/gitleaks-archive-path",
+  "pr": 348,
+  "qa": {
+    "result": "pass",
+    "sha": "f925502f3b1d18be0a91e2ea95ffb4e6f45c81e3",
+    "by": "qa"
+  },
+  "review": null,
+  "merged": true
+}

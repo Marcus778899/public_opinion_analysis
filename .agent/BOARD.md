@@ -2,16 +2,12 @@
 
 <!-- 只放目前這一階段；只有 manager 透過 ae board 修改；階段完成時整份封存到 .agent/tasks/<tag>.md -->
 
-> 上一階段：`.agent/tasks/v0.9.0.md`（派工單在 `.agent/tasks/v0.9.0/`）
+> 上一階段：`.agent/tasks/v0.9.1.md`（派工單在 `.agent/tasks/v0.9.1/`）
 
 ## 目標與範圍
 
-- 本輪：v0.9.1 相依漏洞修補（D-053）：orjson 改用修補版 meteorjson、filelock 升到 4.3.0 以上；一併發出 develop 上已合併的 gitleaks 封存排除（PR #348）與 CI 調整
-- 不做：v0.10.0 階段 9 上雲（之後另行盤問範圍）；其他套件升級；換掉 Quix Streams；backlog 小項
-- 驗收條件：
-  - uv.lock 不再有 orjson，filelock 4.3.0 以上，osv-scanner 0 個漏洞，沒有新增任何忽略
-  - heat 服務（含 app 映像檔內）實際用的是 meteorjson，單元測試與整合測試通過
-  - 合併後 develop 的 Dependency audit 轉綠
+- 本輪：（尚未設定）
+- 不做：（尚未設定）
 
 ## 已定案決策（細節見 docs/decisions.md；要改先問甲方）
 
@@ -67,8 +63,6 @@
 
 | 任務 | 負責 | 狀態 | 嘗試 | 驗收證據 |
 |---|---|---|---|---|
-| gitleaks-archive-path | architect | done | 0 | PR #348 |
-| orjson-meteorjson-swap | backend | done | 0 | PR #350 |
 
 ## 卡住／待甲方決定
 

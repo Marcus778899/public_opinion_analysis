@@ -1,0 +1,16 @@
+{
+  "task_id": "orjson-meteorjson-swap",
+  "status": "done",
+  "files_changed": ["pyproject.toml", "uv.lock", "docs/development-spec.md"],
+  "verification": {
+    "command": "uv sync --frozen; uv run --no-sync pytest tests/unit -q -n 4; docker compose --env-file .env -f .worktrees/orjson-meteorjson-swap/compose.yaml run --rm test; pre-commit run --all-files; docker compose -p orjson-meteorjson-swap-app -f <scratchpad>/imgchk/compose.yaml build app; 同一檔 run --rm app",
+    "exit_code": 0,
+    "tail": "單元（含驗收）：2258 passed in 98.04s\n整合：436 passed in 69.93s（含 tests/integration/streaming/test_heat_app.py）\npre-commit：trailing whitespace、end of files、yaml、ruff、ruff format、bandit 全部 Passed\n\n套件版本 diff（uv.lock 前後比對）：removed filelock 4.2.4、orjson 3.13.0；added filelock 4.7.0、meteorjson 3.13.0、meteorjson-orjson 0.1.0；其他版本不變\n\napp 映像檔（依 worktree 的 Dockerfile 建，--no-dev；暫時 tag，不覆蓋 radar-app:latest，驗完已刪）。容器內 python -c：import radar.streaming.heat（python -m radar.streaming.heat 的載入路徑，未連 Kafka）、confluent_kafka 的 _sync／_async json_schema、quixstreams.utils.json 後輸出：\n{\"sys.modules[orjson]\": \"meteorjson\", \"file\": \"/app/.venv/lib/python3.12/site-packages/meteorjson/__init__.py\", \"quixstreams\": \"meteorjson\", \"confluent_sync\": \"meteorjson\", \"confluent_async\": \"meteorjson\", \"orjson_dist\": \"absent\", \"meteorjson\": \"3.13.0\", \"filelock\": \"4.7.0\", \"pytest_installed\": false}\n\nOSV querybatch（uv.lock 內 97 個 registry 套件）：with vulns: []"
+  },
+  "open_questions": [
+    "驗收條件「PR 的 CI Security job 裡 osv-scanner 實際有跑且 0 個漏洞」要開 PR 後才能確認；本機沒有 osv-scanner，只用 api.osv.dev 查過 uv.lock（0 筆）",
+    "filelock 由 uv lock --upgrade-package 升到當下最新的 4.7.0（需求是 >=4.3.0）；是傳遞相依，沒有在 pyproject.toml 加下限",
+    "commit 89f4ef1 的 Co-Authored-By 前面少一個空行，會併進標題列；需要的話在開 PR 或合併時處理標題",
+    "合併後主目錄要 uv sync，開發環境的 radar-app 映像檔要重建（make up-app）才會換掉 orjson"
+  ]
+}
