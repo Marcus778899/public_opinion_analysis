@@ -3,11 +3,11 @@ name: CI
 permissions:
   contents: read
 
-# PR 開到 develop / main 時先跑一次；合併（push）到 develop / main 後再跑一次
+# PR 開到 develop / main 時跑；合併（push）到 main 後再跑一次
+# push 到 develop 不跑：PR 合併前已跑過同樣的內容；密鑰在本機掃，新公布的相依漏洞由 deps_audit.yml 每天查
 on:
   push:
     branches:
-      - develop
       - main
   pull_request:
     branches:

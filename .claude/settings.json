@@ -28,6 +28,10 @@
       "Bash(ae import apply)",
       "Bash(ae import remove:*)",
       "Bash(ae import write:*)",
+      "Bash(ae wt:*)",
+      "Bash(ae import eol)",
+      "Bash(ae release designs:*)",
+      "Bash(ae stats:*)",
       "Bash(python3 .claude/skills/ui-ux-pro-max/scripts/search.py:*)"
     ],
     "ask": [
@@ -66,7 +70,14 @@
     "allowUnsandboxedCommands": false,
     "excludedCommands": [
       "docker compose *",
-      "ae import *"
+      "ae import *",
+      "ae task *",
+      "ae pr *",
+      "ae wt *",
+      "ae release *",
+      "ae board scope *",
+      "ae board archive *",
+      "ae docs pull"
     ],
     "filesystem": {
       "allowWrite": [
@@ -79,7 +90,9 @@
       ],
       "denyWrite": [
         "./CLAUDE.md",
-        "./.agent/config.toml"
+        "./.agent/config.toml",
+        "./.agent/tasks",
+        "./.agent/reports"
       ]
     },
     "network": {

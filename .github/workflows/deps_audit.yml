@@ -1,0 +1,42 @@
+name: Dependency audit
+
+# 由 agent-engineering 導入時產生。每天查相依套件有沒有新公布的漏洞：程式沒改也會出現，push 整合分支又不跑 CI。
+# 排程只在 GitHub 預設分支（整合分支）上跑；失敗時 GitHub 會寄信給最後改這個檔的人
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deps:
+    name: Dependencies
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0（釘 commit：tag 可以被移動）
+      # 工具本體（ae）：submodule 指到的版本。agent-engineering 是 private 時，到 repo 的 secrets 設 AE_TOKEN
+      # （fine-grained token，只給 agent-engineering 的 Contents 唯讀）；public 不用設。不讓 checkout 順便抓 submodule：預設 token 讀不到別的 private repo
+      - name: Locate agent-engineering
+        id: ae
+        run: |
+          url=$(git config -f .gitmodules --get submodule..claude/skills/agent-engineering.url)
+          repo=${url#https://github.com/}
+          echo "repo=${repo%.git}" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD:.claude/skills/agent-engineering)" >> "$GITHUB_OUTPUT"
+      - name: Checkout agent-engineering
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0（釘 commit：tag 可以被移動）
+        with:
+          repository: ${{ steps.ae.outputs.repo }}
+          ref: ${{ steps.ae.outputs.sha }}
+          path: .claude/skills/agent-engineering
+          token: ${{ secrets.AE_TOKEN || github.token }}
+          persist-credentials: false   # 後面會跑專案的程式，不留 token
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Scan (osv-scanner)
+        run: .claude/skills/agent-engineering/bin/ae ci deps
