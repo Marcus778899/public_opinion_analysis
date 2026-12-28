@@ -6,10 +6,12 @@
 
 ## 目標與範圍
 
-- 本輪：v0.10.0 階段 9 上雲（範圍盤問中）；先修 develop CI：gitleaks 不掃 .agent/tasks/ 封存（D-018 延伸）
-- 不做：階段 9 上雲的實作（盤問完重下範圍才開單）；backlog 小項
+- 本輪：v0.9.1 相依漏洞修補（D-053）：orjson 改用修補版 meteorjson、filelock 升到 4.3.0 以上；一併發出 develop 上已合併的 gitleaks 封存排除（PR #348）與 CI 調整
+- 不做：v0.10.0 階段 9 上雲（之後另行盤問範圍）；其他套件升級；換掉 Quix Streams；backlog 小項
 - 驗收條件：
-  - gitleaks 不掃 .agent/tasks/ 封存（D-018 延伸），develop CI 的 Security job 轉綠；其他規則不放寬，同格式真密鑰在其他路徑仍會被抓到
+  - uv.lock 不再有 orjson，filelock 4.3.0 以上，osv-scanner 0 個漏洞，沒有新增任何忽略
+  - heat 服務（含 app 映像檔內）實際用的是 meteorjson，單元測試與整合測試通過
+  - 合併後 develop 的 Dependency audit 轉綠
 
 ## 已定案決策（細節見 docs/decisions.md；要改先問甲方）
 
@@ -59,6 +61,7 @@
 | 2026-11-09 | D-050 | 補實驗報告合併後 PTT_BBS_* 改回選填，甲方清空 .env 值並改小號密碼；bbs-env-isolation 留 backlog |
 | 2026-11-09 | D-051 | 延遲階段 60 分鐘樣本不足就不開 B、C，留登入重跑延遲 |
 | 2026-11-16 | D-052 | BBS 混合方案暫緩，階段 9 上雲時先驗雲端出口能否連 PTT BBS |
+| 2026-12-28 | D-053 | orjson 漏洞上游未修：改用 meteorjson[orjson] 並排除 orjson，filelock 一併升級，獨立發 v0.9.1（meteorjson 維護到 2027-05-31） |
 
 ## 任務狀態
 
