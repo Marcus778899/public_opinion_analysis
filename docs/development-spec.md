@@ -906,6 +906,11 @@ PostgreSQL 的 `INSERT ... ON CONFLICT DO UPDATE` 不能在同一個語句裡更
 
 - **模組**：`streaming/heat.py`，`python -m radar.streaming.heat`；Quix Streams `Application`，consumer group `heat`，`processing_guarantee="exactly-once"`：輸出的警示、state 的 changelog 與 offset 在同一個 transaction，重啟後不會重送已發過的警示（階段 5 驗收）
 - **相依套件**：`quixstreams` 3.28 要求 `confluent-kafka<2.13`，全專案降到 2.12.x（原本 2.15 只是當時的最新版；用到的 API 2.12 都有，降版後單元、整合測試全過）
+- **`orjson` 改用 `meteorjson`**（D-053）：`orjson` 有未修補的漏洞、上游沒有修正版；本專案不直接 import，是 `quixstreams` 與 `confluent-kafka[json]` 帶入
+  - `pyproject.toml` 以 `[tool.uv] exclude-dependencies` 排除 `orjson`，另加正式相依 `meteorjson[orjson]`（Trail of Bits 的修補版）
+  - 轉接方式：套件 `meteorjson-orjson` 以 `.pth` 在直譯器啟動時掛上 import hook，`import orjson` 拿到 `meteorjson`，程式不用改。略過 `site` 啟動（`python -S`）時轉接不生效
+  - 不可再裝回 `orjson`（含在映像檔裡另外 `pip install`）：`orjson` 若先於轉接載入，轉接會失效
+  - `meteorjson` 只維護到 2027-05-31，到期前要再檢查能否換回 `orjson`
 - **輸入**：`cdc.public.comments`（`HEAT_INPUT_TOPIC` 可改成回放 topic）。Avro 用自訂的 Quix `Deserializer` 包 `make_avro_decoder(CdcComment)`；解析失敗的送 `dlq` 並略過（`on_consumer_error`）
   - 只計 `op=c`；`u`（樓層位移的改寫）、`d`、`r`（snapshot）略過，避免同一則推文被算兩次（設計文件 8.3）
 - **分組**：`group_by(board)`，每個看板一份 state，文章與看板兩種單位都在同一份 state 裡算（文章要和看板的基準比較，見下方）。Quix 會建立 repartition 與 changelog 兩種內部 topic（以 Admin API 建立，broker 關閉自動建立不影響），不列在 `topics.yaml`
